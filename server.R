@@ -6,18 +6,73 @@
 #
 
 library(shiny)
+library(TTR)
+
+
 
 shinyServer(function(input, output) {
 
-  output$distPlot <- renderPlot({
+
+  
+  output$distPlot1 <- renderPlot({
 
     # generate bins based on input$bins from ui.R
-    x    <- faithful[, 2]
-    bins <- seq(min(x), max(x), length.out = input$bins + 1)
+    #x    <- faithful[2, 2]
+    #bins <- seq(min(x), max(x), length.out = input$bins + 1)
 
     # draw the histogram with the specified number of bins
-    hist(x, breaks = bins, col = 'darkgray', border = 'white')
+    #hist(x, breaks = bins, col = 'darkgray', border = 'white')
+    
+    getStock()
 
+  })
+  
+  output$distPlot2 <- renderPlot({
+    
+
+    getRSI()
+    
+  })
+  
+  output$distPlot3 <- renderPlot({
+    
+    # generate bins based on input$bins from ui.R
+    #x    <- faithful[2, 2]
+    #bins <- seq(min(x), max(x), length.out = input$bins + 1)
+    
+    # draw the histogram with the specified number of bins
+    #hist(x, breaks = bins, col = 'darkgray', border = 'white')
+    
+
+    getSMA()
+    
   })
 
 })
+
+loadData <- function() {
+  stock0001 <- getYahooData("0001.HK", 20160101, 20161029)
+}
+
+getStock <- function() {
+  
+  
+  plot(stock0001)
+  
+}
+
+getRSI <- function() {
+  
+  rsi <- RSI(stock0001$Close)
+  plot(rsi)
+  
+}
+
+getSMA <- function() {
+  
+  sma <- SMA(stock0001$Close)
+  plot(sma)
+  
+}
+
+stock0001 <- loadData()
