@@ -7,6 +7,7 @@
 
 library(shiny)
 library(TTR)
+library(quantmod)
 
 
 
@@ -51,27 +52,29 @@ shinyServer(function(input, output) {
 })
 
 loadData <- function() {
-  stock0001 <- getYahooData("0001.HK", 20160101, 20161029)
+  stock0001 <- getYahooData("0001.HK", 20150101, 20161029)
+  #getSymbols("0001.HK")
+  #stock0001 <- `0001.HK`
 }
 
 getStock <- function() {
   
   
-  plot(stock0001)
+  plot(stock0001, main = "Stock Price")
   
 }
 
 getRSI <- function() {
   
   rsi <- RSI(stock0001$Close)
-  plot(rsi)
+  plot(rsi, main ="RSI")
   
 }
 
 getSMA <- function() {
   
   sma <- SMA(stock0001$Close)
-  plot(sma)
+  plot(sma, main = "SMA")
   
 }
 
